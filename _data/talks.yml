@@ -1,0 +1,77 @@
+# Talks and presentations, newest first.
+#
+# To add one:
+#   1. drop the PDF in  assets/talks/
+#   2. (optional) make a thumbnail of the first page:
+#        pdftoppm -jpeg -r 80 -scale-to-x 640 -scale-to-y -1 -f 1 -l 1 \
+#          assets/talks/YOUR-TALK.pdf assets/img/talks/YOUR-TALK
+#      (that writes YOUR-TALK-1.jpg, or YOUR-TALK-01.jpg for PDFs with 10+ pages —
+#       rename it to YOUR-TALK.jpg)
+#   3. add an entry below. Only `title`, `date` and `pdf` are required.
+#      Optional: `type` (Talk, Poster, Seminar...), `event`, `length`, `description`,
+#      `thumb`, `paper` + `paper-label`, `video`, and `file-label` (defaults to "Slides (PDF)").
+
+- title: "Graph Neural Networks for the Graphical Bootstrap"
+  type: "Poster"
+  event: "Physics and AI 2026 (PAI 2026), Stanford University"
+  date: "June 2026"
+  description: >-
+    Can a neural network tell in advance which graphs matter? Benchmarks of graph neural
+    networks and graph transformers as a pre-filter for the graphical bootstrap in planar
+    N=4 super Yang–Mills, including size extrapolation and what the learned embeddings
+    reveal about the underlying physics.
+  pdf: "/assets/talks/2026-gnn-graphical-bootstrap-pai-poster.pdf"
+  thumb: "/assets/img/talks/2026-gnn-graphical-bootstrap-pai-poster.jpg"
+  file-label: "Poster (PDF)"
+  paper: "https://arxiv.org/abs/2607.03109"
+  paper-label: "arXiv:2607.03109"
+
+- title: "Correlators and the Amplituhedron"
+  type: "Talk"
+  event: "Max Planck Institute for Mathematics in the Sciences, Leipzig"
+  date: "2 October 2024"
+  description: >-
+    How correlators and scattering amplitudes in planar N=4 super Yang–Mills are related,
+    and the amplituhedron-like geometries whose canonical forms compute them.
+  pdf: "/assets/talks/2024-correlators-amplituhedron-leipzig.pdf"
+  thumb: "/assets/img/talks/2024-correlators-amplituhedron-leipzig.png"
+  paper: "https://arxiv.org/abs/2106.09372"
+  paper-label: "arXiv:2106.09372"
+
+- title: "The Two-Loop Amplituhedron"
+  type: "Talk"
+  # TODO: replace with the exact seminar name/date if you want it more precise
+  event: "DESY, Hamburg"
+  date: "2024"
+  length: "10 minutes"
+  description: >-
+    A short tour of the four-point two-loop amplituhedron: its algebraic boundary
+    stratification, the residual arrangement, and what the boundary structure fixes
+    about the canonical form.
+  pdf: "/assets/talks/2024-two-loop-amplituhedron-desy.pdf"
+  thumb: "/assets/img/talks/2024-two-loop-amplituhedron-desy.jpg"
+  paper: "https://arxiv.org/abs/2410.11501"
+  paper-label: "arXiv:2410.11501"
+
+- title: "The Weighted Cosmological Polytope"
+  type: "Talk"
+  event: "Durham University"
+  date: "29 May 2024"
+  description: >-
+    A positive geometry for cosmology: how weighting the cosmological polytope produces
+    the wavefunction of the universe as a canonical form, and what its boundaries say
+    about cosmological correlators.
+  pdf: "/assets/talks/2024-weighted-cosmological-polytope-durham.pdf"
+  thumb: "/assets/img/talks/2024-weighted-cosmological-polytope-durham.jpg"
+  paper: "https://arxiv.org/abs/2401.05207"
+  paper-label: "arXiv:2401.05207"
+
+- title: "What is N=4 SYM?"
+  type: "Talk"
+  # TODO: add `event:` and `date:` — the slides don't say where or when this was given
+  description: >-
+    An introduction to N=4 super Yang–Mills for non-specialists: why it is a testing
+    ground for quantum field theory, what pins the theory down beyond the number of
+    supersymmetries, and where the amplituhedron comes in.
+  pdf: "/assets/talks/what-is-n4-sym.pdf"
+  thumb: "/assets/img/talks/what-is-n4-sym.jpg"

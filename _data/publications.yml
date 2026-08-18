@@ -1,0 +1,65 @@
+# Publications, newest first. Metadata taken from INSPIRE-HEP (author G.Dian.1).
+#
+# Fields: title, authors, journal, year, arxiv, doi, url, note
+# Anything you leave out is simply not shown.
+
+papers:
+  - title: "Graph Neural Networks for the Graphical Bootstrap"
+    authors: "Rigers Aliaj, Gabriele Dian, Reza Doobary, Paul Heslop"
+    journal: "Preprint"
+    year: 2026
+    arxiv: "2607.03109"
+    doi: "10.5281/zenodo.21156571"
+
+  - title: "Novel cluster-algebraic letters for 5- and 6-point QCD processes"
+    authors: "Rigers Aliaj, Gabriele Dian, Georgios Papathanasiou"
+    journal: "JHEP 07 (2026) 237"
+    year: 2026
+    arxiv: "2603.16743"
+    doi: "10.1007/JHEP07(2026)237"
+
+  - title: "The two-loop Amplituhedron"
+    authors: "Gabriele Dian, Elia Mazzucchelli, Felix Tellander"
+    journal: "Le Matematiche 80 (2025) 255"
+    year: 2025
+    arxiv: "2410.11501"
+    doi: "10.4418/2025.80.1.10"
+
+  - title: "The geometry of cosmological correlators"
+    authors: "Paolo Benincasa, Gabriele Dian"
+    journal: "SciPost Phys. 18 (2025) 105"
+    year: 2025
+    arxiv: "2401.05207"
+    doi: "10.21468/SciPostPhys.18.3.105"
+    note: "DESY Excellence in Research Award, 2024"
+
+  - title: "Internal boundaries of the loop amplituhedron"
+    authors: "Gabriele Dian, Paul Heslop, Alastair Stewart"
+    journal: "SciPost Phys. 15 (2023) 098"
+    year: 2023
+    arxiv: "2207.12464"
+    doi: "10.21468/SciPostPhys.15.3.098"
+
+  - title: "Amplituhedron-like geometries"
+    authors: "Gabriele Dian, Paul Heslop"
+    journal: "JHEP 11 (2021) 074"
+    year: 2021
+    arxiv: "2106.09372"
+    doi: "10.1007/JHEP11(2021)074"
+
+thesis:
+  - title: "Geometrical aspects of Amplitudes and Correlators in N=4 SYM"
+    authors: "Gabriele Dian"
+    journal: "PhD thesis, Durham University"
+    year: 2022
+    arxiv: "2210.16671"
+    url: "http://etheses.dur.ac.uk/14636/"
+    url-label: "Durham e-Theses"
+
+other:
+  - title: "Trans-National Equitable Strategies of Vaccine Distribution during the COVID-19 Pandemic"
+    authors: "Dario Domingo, Stanislav Biber, Gabriele Dian, Patrick Dorey, Kays Haddad, Paul Heslop, Ingrid Holm, Yie Liu, Raymond Pang"
+    journal: "Mathematics in Industry Reports"
+    year: 2021
+    doi: "10.33774/miir-2021-vbgmz"
+    note: "European Study Group with Industry (ESGI 165), for the UK Government via V-KEMS"

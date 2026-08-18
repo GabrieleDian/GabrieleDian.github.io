@@ -1,0 +1,557 @@
+/* ---------------------------------------------------------------------------
+   Custom styling layered on top of Beautiful Jekyll.
+   Loaded after the theme CSS (see `site-css` in _config.yml), so anything here
+   wins. The colours themselves are set in _config.yml.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --rule-col: #E6E3DD;
+  --muted-col: #6E7378;
+  --soft-bg: #FAF9F7;
+  --serif: 'Lora', 'Times New Roman', serif;
+  --sans: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --measure: 40rem;
+}
+
+/* --- Typography ---------------------------------------------------------- */
+
+body {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+p {
+  margin: 1.15rem 0;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Section headings: quiet, letter-spaced, with a hairline underneath */
+main h2 {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-col);
+  margin-top: 3rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule-col);
+}
+
+main h3 {
+  font-size: 1.25rem;
+  margin-top: 2rem;
+}
+
+main a {
+  text-decoration: none;
+  border-bottom: 1px solid rgba(44, 110, 117, 0.35);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+main a:hover,
+main a:focus {
+  border-bottom-color: var(--hover-col);
+}
+
+main ul, main ol {
+  line-height: 1.7;
+}
+
+main li {
+  margin-bottom: 0.4rem;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule-col);
+  margin: 2.5rem 0;
+}
+
+/* --- Page header --------------------------------------------------------- */
+
+.intro-header {
+  margin-bottom: 2rem;
+}
+
+.intro-header .page-heading h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 2.75rem;
+  letter-spacing: -0.015em;
+}
+
+.intro-header .page-heading .page-subheading {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.125rem;
+  color: var(--muted-col);
+  line-height: 1.5;
+}
+
+.intro-header .page-heading hr.small {
+  border-width: 1px;
+  border-color: var(--rule-col);
+  max-width: 3rem;
+  margin: 1.25rem auto;
+}
+
+@media (min-width: 1200px) {
+  .intro-header .page-heading h1 {
+    font-size: 3.5rem;
+  }
+}
+
+/* --- Navigation bar ------------------------------------------------------ */
+
+.navbar-custom {
+  border-bottom: 1px solid var(--navbar-border-col);
+  box-shadow: none;
+}
+
+.navbar-custom .navbar-brand {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.navbar-custom .nav-link {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.navbar-custom .avatar-container .avatar-img-border {
+  box-shadow: 0 0 0 1px var(--rule-col);
+}
+
+/* --- Home: portrait + intro text ----------------------------------------- */
+
+.intro {
+  display: flex;
+  gap: 2.25rem;
+  align-items: flex-start;
+  margin-top: 0.5rem;
+}
+
+.intro-photo {
+  flex: 0 0 auto;
+  width: 11rem;
+  height: 11rem;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: grayscale(12%);
+}
+
+.intro-text > :first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .intro {
+    flex-direction: column;
+    align-items: center;
+    text-align: left;
+    gap: 1.5rem;
+  }
+  .intro-photo {
+    width: 9rem;
+    height: 9rem;
+  }
+}
+
+/* --- Home: link cards ---------------------------------------------------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule-col);
+  border: 1px solid var(--rule-col);
+  margin: 3rem 0 2rem;
+}
+
+.card {
+  display: block;
+  background: var(--page-col);
+  padding: 1.5rem 1.5rem 1.6rem;
+  text-decoration: none;
+  border-bottom: 0 !important;
+  transition: background 0.15s ease;
+}
+
+.card:hover,
+.card:focus {
+  background: var(--soft-bg);
+  text-decoration: none;
+}
+
+.card-title {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  color: var(--text-col);
+  margin-bottom: 0.35rem;
+}
+
+.card:hover .card-title {
+  color: var(--link-col);
+}
+
+.card-desc {
+  display: block;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--muted-col);
+}
+
+@media (max-width: 640px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-line {
+  text-align: center;
+  color: var(--muted-col);
+  font-size: 0.9375rem;
+  margin-top: 2.5rem;
+}
+
+/* --- Buttons ------------------------------------------------------------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 2rem;
+}
+
+.btn-quiet {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.15rem;
+  color: var(--text-col) !important;
+  border: 1px solid var(--rule-col) !important;
+  background: var(--page-col);
+  transition: all 0.15s ease;
+}
+
+.btn-quiet:hover,
+.btn-quiet:focus {
+  background: var(--soft-bg);
+  border-color: var(--link-col) !important;
+  color: var(--link-col) !important;
+  text-decoration: none;
+}
+
+/* --- CV: definition lists and skills table ------------------------------- */
+
+main dl {
+  margin: 0;
+}
+
+main dt {
+  font-weight: 400;
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  margin-top: 1.75rem;
+}
+
+main dt strong {
+  font-weight: 700;
+}
+
+main dt em {
+  color: var(--muted-col);
+  font-size: 0.9375rem;
+}
+
+main dd {
+  margin: 0.35rem 0 0;
+  padding-left: 0;
+  color: var(--muted-col);
+  font-size: 0.9688rem;
+  line-height: 1.65;
+  border-left: 2px solid var(--rule-col);
+  padding-left: 1rem;
+}
+
+main table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  margin: 1.5rem 0;
+}
+
+main table thead {
+  display: none;
+}
+
+main table tr,
+main table tr:nth-child(2n) {
+  border-top: 0;
+  background-color: transparent;
+}
+
+main table tr td {
+  border: 0;
+  border-bottom: 1px solid var(--rule-col);
+  padding: 0.7rem 0.75rem 0.7rem 0;
+  vertical-align: top;
+}
+
+main table tr td:first-child {
+  width: 11rem;
+  color: var(--text-col);
+}
+
+main table tr td:last-child {
+  color: var(--muted-col);
+}
+
+@media (max-width: 640px) {
+  main table tr td {
+    display: block;
+    border-bottom: 0;
+    padding: 0.15rem 0;
+  }
+  main table tr td:first-child {
+    width: auto;
+    padding-top: 0.9rem;
+  }
+  main table tr {
+    display: block;
+    border-bottom: 1px solid var(--rule-col);
+  }
+}
+
+/* --- Embedded PDF -------------------------------------------------------- */
+
+.pdf-frame {
+  border: 1px solid var(--rule-col);
+  background: var(--soft-bg);
+  margin: 1.5rem 0 0;
+}
+
+.pdf-frame object {
+  display: block;
+  width: 100%;
+  height: 46rem;
+}
+
+.pdf-frame p {
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted-col);
+}
+
+@media (max-width: 768px) {
+  .pdf-frame object {
+    height: 28rem;
+  }
+}
+
+/* --- Talks --------------------------------------------------------------- */
+
+.talk-list {
+  list-style: none;
+  padding: 0;
+  margin: 2.5rem 0 0;
+}
+
+.talk {
+  display: flex;
+  gap: 1.75rem;
+  align-items: flex-start;
+  padding: 2rem 0;
+  border-top: 1px solid var(--rule-col);
+  margin: 0;
+}
+
+.talk-thumb {
+  flex: 0 0 auto;
+  width: 13rem;
+  border-bottom: 0 !important;
+  display: block;
+}
+
+.talk-thumb img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--rule-col);
+  transition: border-color 0.15s ease;
+}
+
+.talk-thumb:hover img {
+  border-color: var(--link-col);
+}
+
+.talk-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* the title is an <h2>, so undo the section-heading styling above */
+main .talk-title {
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--text-col);
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin: 0 0 0.35rem;
+  line-height: 1.3;
+}
+
+.talk-title a {
+  color: var(--text-col);
+  border-bottom: 0 !important;
+}
+
+.talk-title a:hover {
+  color: var(--link-col);
+}
+
+.talk-meta {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-col);
+  margin: 0 0 0.75rem;
+}
+
+.talk-type {
+  color: var(--text-col);
+  font-weight: 600;
+}
+
+.talk-desc {
+  margin: 0 0 0.75rem;
+  color: var(--muted-col);
+  font-size: 0.9688rem;
+}
+
+.talk-links {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 640px) {
+  .talk {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .talk-thumb {
+    width: 100%;
+  }
+}
+
+.note {
+  color: var(--muted-col);
+  font-style: italic;
+  font-size: 0.9375rem;
+  border-top: 1px solid var(--rule-col);
+  padding-top: 1.5rem;
+  margin-top: 0;
+}
+
+/* --- Publications -------------------------------------------------------- */
+
+.pub-heading {
+  margin-top: 3rem;
+}
+
+.pub-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  counter-reset: none;
+}
+
+.pub {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule-col);
+  margin: 0;
+}
+
+.pub-title {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.4;
+  color: var(--text-col);
+}
+
+.pub-authors {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--muted-col);
+  margin-top: 0.25rem;
+}
+
+.pub-meta {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-col);
+  margin-top: 0.4rem;
+}
+
+.pub-note {
+  display: block;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--muted-col);
+  margin-top: 0.35rem;
+}
+
+.pub-links {
+  display: block;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+.dot {
+  color: var(--rule-col);
+  margin: 0 0.5rem;
+}
+
+/* --- Footer -------------------------------------------------------------- */
+
+footer {
+  border-top: 1px solid var(--rule-col);
+  margin-top: 4rem;
+}
+
+footer .copyright,
+footer .theme-by {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+}
+
+footer .theme-by {
+  opacity: 0.65;
+}
