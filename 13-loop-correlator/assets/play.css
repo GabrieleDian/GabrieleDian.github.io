@@ -1,0 +1,26 @@
+/* The landing page: full-screen scenes. Colours and controls are in base.css. */
+h1 { font-size:clamp(2.25rem,4vw + 1.5rem,5.25rem); } h2 { font-size:clamp(2rem,4.6vw,3.4rem); }
+.bar { position:absolute; z-index:5; inset:0 0 auto 0; }
+.scene { position:relative; min-height:100vh; min-height:100svh; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; gap:16px; padding:84px var(--pad) max(26px,env(safe-area-inset-bottom)); }
+.scene > canvas { position:absolute; inset:0; width:100%; height:100%; } .turn { touch-action:pan-y pinch-zoom; cursor:grab; } .turn:active { cursor:grabbing; }
+.say { position:relative; z-index:2; max-width:30rem; pointer-events:none; } .say p { margin-top:14px; color:var(--text); max-width:27rem; font-size:1.125rem; }
+.dock { position:relative; z-index:2; display:grid; gap:2px; width:min(25rem,100%); }
+.slide { display:grid; font-size:.9375rem; } .slide b { font:600 1.25rem var(--serif); margin-left:6px; color:var(--pos); font-variant-numeric:tabular-nums; }
+.hint { color:var(--dim); font-size:.9375rem; } .hint .link { font:inherit; color:var(--ink); background:none; border:0; padding:12px 0; margin:-12px 0; text-decoration:underline; text-underline-offset:4px; }
+.scene > canvas[hidden] { display:none; }
+.card { position:absolute; z-index:4; right:var(--pad); top:50%; transform:translateY(-50%); width:min(21rem,calc(100% - 36px)); padding:18px; background:var(--soft); border:1px solid var(--line); border-radius:14px; }
+.card canvas { display:block; width:100%; aspect-ratio:1; touch-action:pinch-zoom; cursor:grab; } .card .x { position:absolute; z-index:1; right:6px; top:6px; width:44px; height:44px; background:none; border:0; color:var(--dim); font-size:1.5rem; }
+.big { font:600 1.875rem var(--serif); } .small { color:var(--dim); font-size:.9375rem; margin:2px 0 14px; }
+.trio { position:relative; z-index:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(4px,3vw,44px); width:min(76rem,100%); margin:0 auto; } .trio svg { width:100%; max-height:50vh; touch-action:pan-y pinch-zoom; cursor:grab; overflow:visible; }
+.sum { position:relative; z-index:2; text-align:center; min-height:1.3em; font:600 clamp(1.75rem,5vw,3.5rem)/1.2 var(--serif); font-variant-numeric:tabular-nums; }
+.giant { position:absolute; z-index:1; right:clamp(18px,6vw,96px); bottom:24px; font:600 clamp(5.5rem,15vw,13rem)/1 var(--serif); font-variant-numeric:tabular-nums; pointer-events:none; }
+.end { padding:110px var(--pad) max(90px,env(safe-area-inset-bottom)); max-width:80rem; margin:0 auto; } .links { margin:32px 0 52px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr)); gap:0 40px; }
+.links a { display:block; text-decoration:none; padding:20px 0; border-top:1px solid var(--line); } .links b { display:block; font:600 1.5rem var(--serif); color:var(--pos); } .links span { color:var(--text); } .links a:hover b { text-decoration:underline; }
+.end h3 { font-size:1.5rem; margin-bottom:6px; } .steps { display:flex; flex-wrap:wrap; gap:0 28px; } .steps a { padding:10px 0; }
+@media (max-width:720px) {
+  .card { top:auto; bottom:14px; transform:none; width:calc(100% - 28px); right:14px; display:grid; grid-template-columns:minmax(0,9.5rem) minmax(0,1fr); column-gap:16px; } .card .big { font-size:1.5rem; padding-right:34px; } .card .go { padding:8px 14px; font-size:.875rem; align-self:start; }
+  .card canvas[hidden] + div { grid-column:1 / -1; }
+  .giant { bottom:150px; } .say p { font-size:1rem; margin-top:10px; }
+}
+@media (max-width:420px) { .card { grid-template-columns:6.25rem minmax(0,1fr); column-gap:12px; padding:12px; } .card .big { font-size:1.25rem; } }
+@media (max-height:520px) and (orientation:landscape) { .scene { padding-top:60px; } h1,h2 { font-size:1.9rem; } .say { max-width:min(20rem,42%); } .say p { font-size:.9375rem; } .dock { width:min(18rem,42%); } .giant { font-size:6rem; bottom:16px; } .trio svg { max-height:42vh; } .card { display:block; top:54px; bottom:auto; transform:none; width:15rem; padding:12px; } .card canvas { aspect-ratio:1.6; } }

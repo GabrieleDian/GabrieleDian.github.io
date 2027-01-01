@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From five to six loops</title>
+<meta name="description" content="Watch the method of the thirteen-loop computation find every six-loop coefficient, one equation at a time.">
+<meta name="author" content="Gabriele Dian">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gabrieledian.github.io/13-loop-correlator/five-to-six-loops/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="From five to six loops">
+<meta property="og:description" content="Watch the method of the thirteen-loop computation find every six-loop coefficient, one equation at a time.">
+<meta property="og:url" content="https://gabrieledian.github.io/13-loop-correlator/five-to-six-loops/">
+<meta property="og:image" content="https://gabrieledian.github.io/13-loop-correlator/assets/share.jpg">
+<meta property="og:image:alt" content="A cloud of 11,751 graphs, each dot a graph, joined by the cusp equations">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Open+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.layout { display:grid; grid-template-columns:minmax(0,15rem) minmax(0,1fr); gap:20px clamp(20px,4vw,56px); } .layout h2 { font-size:1.5rem; margin-bottom:12px; } .layout h2 .dim { font:400 .9375rem var(--sans); letter-spacing:0; margin-left:8px; } .layout h2 b { color:var(--ink); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); gap:8px; } #lo { grid-template-columns:repeat(auto-fill,minmax(70px,1fr)); }
+.card { position:relative; border:1.5px solid var(--line); border-radius:10px; padding:4px 4px 6px; display:grid; justify-items:center; transition:border-color .25s,background .25s,opacity .35s,transform .35s; } .card svg { width:100%; max-width:76px; aspect-ratio:1; display:block; }
+.tag { font:600 1rem var(--serif); } .num { position:absolute; top:3px; left:6px; font-size:.6875rem; color:var(--dim); } .card.hidden { opacity:0; transform:scale(.85); } .card.member,.card.image { border-color:var(--hot); background:var(--soft); } .card.newborn { border-color:var(--pos); background:var(--soft); }
+.st-inherit .tag,.key .i { color:var(--neg); } .st-zero .tag,.key .z { color:var(--dim); } .st-unknown .tag,.key .u { color:var(--hot); } .st-solved .tag,.key .s { color:var(--pos); } .key { display:flex; flex-wrap:wrap; gap:2px 20px; margin-top:12px; font-size:.9375rem; }
+.np { margin-top:10px; padding:8px; text-align:center; font-size:.9375rem; color:var(--dim); border:1.5px dashed var(--line); border-radius:10px; } .np.on { border-color:var(--hot); color:var(--ink); }
+.now { margin-top:22px; display:grid; gap:8px; } .explain { min-height:1.6em; max-width:46rem; } .eq { font:600 1.25rem/1.5 var(--serif); min-height:1.5em; overflow-x:auto; white-space:nowrap; } .unk { color:var(--hot); } .pos-n { font-size:.875rem; font-variant-numeric:tabular-nums; white-space:nowrap; } .controls input { max-width:26rem; }
+@media (max-width:999px) { .layout { grid-template-columns:minmax(0,1fr); gap:14px; } .layout h2 { font-size:1.125rem; margin-bottom:6px; } #lo { grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; } #hi { grid-template-columns:repeat(auto-fill,minmax(52px,1fr)); gap:4px; } .card { padding:1px 1px 3px; border-radius:7px; } .tag { font-size:.8125rem; line-height:1.1; } .num { font-size:.5625rem; top:1px; left:3px; } .np { padding:3px; margin-top:6px; } .key { margin-top:6px; font-size:.8125rem; }
+  .now { position:sticky; bottom:0; z-index:4; background:var(--bg); margin:12px calc(-1*var(--pad)) 0; padding:8px var(--pad) 0; border-top:1px solid var(--line); gap:2px; } .now .explain { min-height:3em; font-size:1rem; } .eq { font-size:1.0625rem; } .controls { flex-wrap:wrap; border:0; position:static; } .controls input { order:5; flex:1 1 60%; height:32px; } .pos-n { order:6; } }
+@media (min-width:480px) and (max-width:999px) and (max-height:520px) { .now .explain { min-height:0; } .now .controls { flex-wrap:nowrap; padding:4px 0 8px; } .now .controls button { flex:0 1 auto; min-height:44px; } .now .controls input { flex:1 1 30%; } #hi,#lo { grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><a href="../index.html">← Thirteen loops</a><button class="theme" type="button" data-theme-toggle aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></header>
+<noscript><p style="padding:90px 24px 0">This page is interactive and needs JavaScript. The paper is at <a href="https://arxiv.org/abs/2612.50423">arXiv:2612.50423</a>.</p></noscript>
+<main id="main">
+  <div class="head">
+    <h1>From five to six loops</h1>
+    <p>The same method as at thirteen loops, on a smaller example. Equations bring in the graphs they need, and the rest are never built.</p>
+  </div>
+  <section class="layout">
+    <div><h2>Five loops</h2><div class="grid" id="lo"></div><p class="np" id="np">lands on zero</p></div>
+    <div><h2>Six loops <span class="dim" id="counters"></span></h2><div class="grid" id="hi"></div>
+      <p class="key"><span class="i">rung rule</span><span class="s">solved</span><span class="z">zero</span><span class="u">not known yet</span></p></div>
+  </section>
+  <section class="now">
+    <p class="explain" id="what" aria-live="polite"></p>
+    <div class="eq" id="eq"></div>
+    <div class="controls">
+        <button type="button" id="back">Back</button>
+        <button type="button" id="play" class="primary">Play</button>
+        <button type="button" id="next">Next</button>
+        <input type="range" id="slider" min="0" value="0" aria-label="Position in the run"><span class="pos-n dim" id="pos"></span>
+      </div>
+  </section>
+  <p class="after" id="result"></p>
+  <nav class="more" aria-label="More pages"><a href="../cusp-rule/index.html">The cusp rule</a><a href="../anti-prism-segments/index.html">Anti-prisms</a><a href="https://arxiv.org/abs/2612.50423">The paper</a></nav>
+</main>
+<script src="../data/method.js"></script>
+<script>
+"use strict";
+const D = window.METHOD;
+const NS = "http://www.w3.org/2000/svg";
+const fmt = s => (String(s).startsWith("-") ? "−" + String(s).slice(1) : String(s));
+const par = s => (String(s).startsWith("-") ? "(" + fmt(s) + ")" : fmt(s));
+const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+function drawing(dr) {
+  const s = mk("svg", { viewBox: "-1.15 -1.15 2.3 2.3", "aria-hidden": "true" });
+  const P = i => dr.vertices[i - 1];
+  dr.solid.forEach(([a, b]) => mk("line", { x1: P(a)[0], y1: -P(a)[1], x2: P(b)[0], y2: -P(b)[1], stroke: "var(--ink)", "stroke-width": 0.04 }, s));
+  // a numerator (x^2)^m is drawn as m parallel dashed lines
+  dr.dashed.forEach(([a, b, m]) => {
+    const [x1, y1] = P(a), [x2, y2] = P(b), L = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / L, ny = (x2 - x1) / L;
+    for (let k = 0; k < m; k++) {
+      const o = m > 1 ? (k - (m - 1) / 2) * 0.07 : 0;
+      mk("line", { x1: x1 + nx * o, y1: -(y1 + ny * o), x2: x2 + nx * o, y2: -(y2 + ny * o), stroke: "var(--num)", "stroke-width": 0.035, "stroke-dasharray": "0.09 0.07" }, s);
+    }
+  });
+  dr.vertices.forEach(([x, y]) => mk("circle", { cx: x, cy: -y, r: 0.075, fill: "var(--ink)" }, s));
+  return s;
+}
+
+// ---- the cards ----
+const loEl = document.getElementById("lo"), hiEl = document.getElementById("hi");
+const loCards = D.lo.map((g, j) => {
+  const c = document.createElement("div"); c.className = "card";
+  c.appendChild(drawing(D.lo_drawings[j]));
+  c.insertAdjacentHTML("beforeend", `<span class="num">${j + 1}</span><span class="tag">${fmt(g.coefficient)}</span>`);
+  c.setAttribute("role", "img"); c.setAttribute("aria-label", `Five-loop graph ${j + 1}, coefficient ${fmt(g.coefficient)}`); loEl.appendChild(c); return c;
+});
+const hiCards = D.graphs.map((g, k) => {
+  const c = document.createElement("div"); c.className = "card hidden";
+  c.appendChild(drawing(D.drawings[k]));
+  c.insertAdjacentHTML("beforeend", `<span class="num">${k + 1}</span><span class="tag"></span>`);
+  hiEl.appendChild(c); return c;
+});
+
+// ---- the events, and the state after each ----
+const EV = D.trace;
+const STEP3_NONZERO = EV.some(e => e.type === "solve" && e.step === 3 && e.fixed.some(([, v]) => v !== "0"));
+const fib = D.fibres;
+function stateAt(n) {          // after events 0..n-1
+  const st = { found: new Map(), opened: 0, phase: 1, solves: 0 };
+  for (let i = 0; i < n; i++) {
+    const e = EV[i];
+    if (e.type === "phase") st.phase = e.step;
+    else if (e.type === "seed") st.found.set(e.graph, { status: "inherit", value: e.value });
+    else if (e.type === "open") {
+      st.opened++;
+      e.new.forEach(k => { const g = D.graphs[k]; st.found.set(k, g.status === "solved" ? { status: "unknown", value: null } : { status: g.status, value: g.value }); });
+    } else if (e.type === "solve") { st.solves++; e.fixed.forEach(([k, v]) => st.found.set(k, { status: "solved", value: v })); }
+  }
+  return st;
+}
+const imgOf = e => (e.type === "open" && e.image === "graph" ? e.lo : null);
+function eqHTML(e, st) {
+  const terms = e.members.map(([k, w]) => {
+    const g = st.found.get(k);
+    const v = g && g.value !== null ? par(g.value) : `<span class="unk"><span class="m">c</span><sub>${k + 1}</sub></span>`;
+    return (w !== "1" ? w + "·" : "") + v;
+  });
+  return `${terms.length ? terms.join(" + ") : "0"} = ${fmt(e.rhs)}`;
+}
+const PHASE = {
+  1: "First, the graphs that the rung rule gives for free. Then every equation that does not balance yet.",
+  2: "Solve what has been found, and open the equations that no longer balance.",
+  3: "Next come the graphs still without a coefficient. At six loops there are none left.",
+  4: "Anything newly nonzero would be followed up here. There is nothing.",
+};
+function describe(e, before, after) {
+  switch (e.type) {
+    case "phase": return PHASE[e.step];
+    case "seed": return `The rung rule turns five-loop graph ${e.lo + 1} into this one. Its coefficient comes along: ${fmt(e.value)}.`;
+    case "open": {
+      const on = e.image === "graph" ? `five-loop graph ${e.lo + 1}` : e.image === "non-planar" ? "a graph that is not planar, which counts as zero" : "a graph that counts as zero";
+      return `${e.members.length === 1 ? "One graph lands" : e.members.length + " graphs land"} on ${on}.` + (e.members.length === 1 ? (e.new.length ? " It is new." : " We had it already.") : e.new.length ? ` ${e.new.length === 1 ? "One is" : e.new.length + " are"} new.` : " We had them all.");
+    }
+    case "solve": return e.fixed.length
+      ? `Solve. ${e.fixed.length === 1 ? "One more coefficient is" : e.fixed.length + " more coefficients are"} known: ${e.fixed.map(([k, v]) => `graph ${k + 1} has ${fmt(v)}`).join(", ")}.`
+      : "Solve. Nothing new is fixed.";
+    case "end": return `Done: ${D.summary.nonzero} nonzero coefficients, the same as the published ones.`;
+  }
+}
+
+const what = document.getElementById("what"), eqEl = document.getElementById("eq"), cnt = document.getElementById("counters");
+const slider = document.getElementById("slider"), posEl = document.getElementById("pos"), playBtn = document.getElementById("play");
+slider.max = String(EV.length);
+let cur = 0, playing = false, timer = 0;
+function render() {
+  const before = stateAt(Math.max(0, cur - 1)), st = stateAt(cur), e = cur > 0 ? EV[cur - 1] : null;
+  hiCards.forEach((c, k) => {
+    const g = st.found.get(k);
+    c.classList.toggle("hidden", !g); c.setAttribute("aria-hidden", String(!g)); c.setAttribute("role", "img"); c.setAttribute("aria-label", g ? `Graph ${k + 1}, ${g.value === null ? "coefficient not known yet" : "coefficient " + fmt(g.value)}` : "");
+    ["st-inherit", "st-zero", "st-unknown", "st-solved"].forEach(x => c.classList.remove(x));
+    c.classList.remove("member", "newborn");
+    if (g) {
+      c.classList.add("st-" + g.status);
+      c.querySelector(".tag").innerHTML = g.value === null ? "?" : fmt(g.value);
+    }
+  });
+  loCards.forEach(c => c.classList.remove("image"));
+  document.getElementById("np").classList.remove("on");
+  eqEl.innerHTML = "&nbsp;";
+  if (e && e.type === "open") {
+    e.members.forEach(([k]) => hiCards[k].classList.add("member"));
+    e.new.forEach(k => hiCards[k].classList.add("newborn"));
+    if (imgOf(e) !== null) loCards[e.lo].classList.add("image"); else document.getElementById("np").classList.add("on");
+    eqEl.innerHTML = eqHTML(e, st);
+  } else if (e && e.type === "seed") {
+    hiCards[e.graph].classList.add("newborn"); loCards[e.lo].classList.add("image");
+  } else if (e && e.type === "solve") {
+    e.fixed.forEach(([k]) => hiCards[k].classList.add("newborn"));
+  }
+  what.innerHTML = e ? describe(e, before, st) : `We start from the ${D.n_lo} five-loop graphs and their coefficients. Press Play.`;
+  const nz = [...st.found.values()].filter(g => g.value !== null && g.value !== "0").length;
+  cnt.innerHTML = `<b>${st.found.size}</b> graphs built, <b>${nz}</b> nonzero`;
+  slider.value = String(cur);
+  posEl.textContent = `${cur} / ${EV.length}`;
+  playBtn.textContent = playing ? "Pause" : "Play";
+}
+function go(n) { cur = Math.max(0, Math.min(EV.length, n)); render(); }
+function stop() { playing = false; clearTimeout(timer); render(); }
+function tickPlay() {
+  if (!playing) return;
+  if (cur >= EV.length) { stop(); return; }
+  go(cur + 1);
+  const e = EV[cur - 1];
+  timer = setTimeout(tickPlay, e.type === "open" ? 1500 : e.type === "phase" ? 2200 : 1700);
+}
+playBtn.addEventListener("click", () => { if (playing) { stop(); return; } if (cur >= EV.length) cur = 0; playing = true; render(); tickPlay(); });
+document.getElementById("next").addEventListener("click", () => { stop(); go(cur + 1); });
+document.getElementById("back").addEventListener("click", () => { stop(); go(cur - 1); });
+slider.addEventListener("input", () => { const n = +slider.value; stop(); go(n); });
+document.addEventListener("keydown", ev => {
+  if (ev.altKey || ev.ctrlKey || ev.metaKey || (ev.target.closest && ev.target.closest("input, select, textarea"))) return;
+  if (ev.target === slider) return;
+  if (ev.key === "ArrowRight") { ev.preventDefault(); stop(); go(cur + 1); }
+  else if (ev.key === "ArrowLeft") { ev.preventDefault(); stop(); go(cur - 1); }
+});
+const S = D.summary;
+document.getElementById("result").textContent = `The run builds ${S.discovered} of the ${D.n_hi} six-loop graphs and finds all ${S.nonzero} nonzero coefficients. The other ${S.never_built} are never built: their coefficients are zero.`;
+render();
+</script>
+</body>
+</html>

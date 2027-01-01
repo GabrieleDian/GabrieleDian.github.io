@@ -4,6 +4,20 @@
 # Anything you leave out is simply not shown.
 
 papers:
+  - title: "The four-point correlator integrand of planar N=4 SYM at thirteen loops"
+    authors: "Gabriele Dian"
+    journal: "Preprint"
+    year: 2026
+    arxiv: "2612.50423"
+    url: "/13-loop-correlator/"
+    url-label: "Interactive page"
+
+  - title: "Fast numerical evaluation of bosonised superamplitudes and their products from on-shell diagrams"
+    authors: "Gabriele Dian"
+    journal: "Preprint"
+    year: 2026
+    arxiv: "2612.50415"
+
   - title: "Graph Neural Networks for the Graphical Bootstrap"
     authors: "Rigers Aliaj, Gabriele Dian, Reza Doobary, Paul Heslop"
     journal: "Preprint"

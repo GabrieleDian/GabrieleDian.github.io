@@ -248,6 +248,7 @@ hr {
   padding: 0.6rem 1.15rem;
   color: var(--text-col) !important;
   border: 1px solid var(--rule-col) !important;
+  min-height: 2.75rem;
   background: var(--page-col);
   transition: all 0.15s ease;
 }
@@ -553,5 +554,167 @@ footer .theme-by {
 }
 
 footer .theme-by {
-  opacity: 0.65;
+  opacity: 1;
+}
+
+/* --- Light and dark ------------------------------------------------------
+   assets/js/theme.js sets data-theme on <html> before the first paint: the
+   visitor's choice if there is one, else the system's.
+   ------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --page-col: #0B191C;
+  --text-col: #DCE3E1;
+  --link-col: #7CC7CF;
+  --hover-col: #A6DDE3;
+  --navbar-col: #0B191C;
+  --navbar-text-col: #DCE3E1;
+  --navbar-border-col: #24393D;
+  --footer-col: #0F2024;
+  --footer-text-col: #93A9AA;
+  --footer-link-col: #DCE3E1;
+  --footer-hover-col: #7CC7CF;
+  --rule-col: #24393D;
+  --muted-col: #9DB0B1;
+  --soft-bg: #10262A;
+  --mid-col: #93A9AA;
+}
+
+html {
+  background: var(--page-col);
+}
+
+[data-theme=dark] .text-muted {
+  color: var(--footer-text-col) !important;
+}
+
+[data-theme=dark] main a {
+  border-bottom-color: rgba(124, 199, 207, 0.4);
+}
+
+[data-theme=dark] code,
+[data-theme=dark] pre {
+  color: var(--text-col);
+  background: var(--soft-bg);
+}
+
+[data-theme=dark] .talk-thumb img {
+  filter: brightness(0.9);
+}
+
+.navbar-custom .navbar-toggler,
+.theme-toggle {
+  border: 0;
+  background: none;
+  color: var(--navbar-text-col);
+}
+
+.theme-toggle {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--soft-bg);
+}
+
+.theme-toggle svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .sun,
+[data-theme=dark] .theme-toggle .moon {
+  display: none;
+}
+
+[data-theme=dark] .theme-toggle .sun {
+  display: block;
+}
+
+.navbar-custom .navbar-toggler {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+[data-theme=light] .navbar-custom .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%232E3338' stroke-linecap='round' stroke-width='2' d='M4 8h22M4 15h22M4 22h22'/%3E%3C/svg%3E");
+}
+
+[data-theme=dark] .navbar-custom .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%23DCE3E1' stroke-linecap='round' stroke-width='2' d='M4 8h22M4 15h22M4 22h22'/%3E%3C/svg%3E");
+}
+
+/* wide screens: the switch goes after the links */
+@media (min-width: 1200px) {
+  .theme-toggle {
+    order: 3;
+    margin-left: 0.5rem;
+  }
+}
+
+/* --- Home: the featured page -------------------------------------------- */
+
+.card-feature {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.card-feature img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+  .card-feature {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* --- Accessibility ------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--link-col);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  background: var(--page-col);
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

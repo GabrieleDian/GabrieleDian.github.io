@@ -7,7 +7,7 @@ permalink: /
 ---
 
 <div class="intro">
-  <img class="intro-photo" src="{{ '/assets/img/gabriele-dian-portrait.jpg' | relative_url }}" alt="Portrait of Gabriele Dian">
+  <img class="intro-photo" src="{{ '/assets/img/gabriele-dian-portrait.jpg' | relative_url }}" alt="Portrait of Gabriele Dian" width="1000" height="1359">
   <div class="intro-text" markdown="1">
 
 I'm a data scientist at [Almaviva Digitaltec](https://www.almavivadigitaltec.it/), where I build machine learning
@@ -24,6 +24,13 @@ I never quite stopped, physics is still what I do in my free time.
 </div>
 
 <div class="card-grid">
+  <a class="card card-feature" href="{{ '/13-loop-correlator/' | relative_url }}">
+    <img src="{{ '/13-loop-correlator/assets/share.jpg' | relative_url }}" alt="" width="1200" height="630">
+    <span>
+      <span class="card-title">Thirteen loops</span>
+      <span class="card-desc">My latest paper, to play with: 696,805,459 graphs that add up to one function.</span>
+    </span>
+  </a>
   <a class="card" href="{{ '/cv/' | relative_url }}">
     <span class="card-title">Curriculum vitae</span>
     <span class="card-desc">Where I've worked and studied, in one page. Also as a PDF.</span>

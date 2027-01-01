@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anti-prisms</title>
+<meta name="description" content="Cut the graphs of one cusp equation into segments and smaller anti-prisms appear.">
+<meta name="author" content="Gabriele Dian">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gabrieledian.github.io/13-loop-correlator/anti-prism-segments/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anti-prisms">
+<meta property="og:description" content="Cut the graphs of one cusp equation into segments and smaller anti-prisms appear.">
+<meta property="og:url" content="https://gabrieledian.github.io/13-loop-correlator/anti-prism-segments/">
+<meta property="og:image" content="https://gabrieledian.github.io/13-loop-correlator/assets/share.jpg">
+<meta property="og:image:alt" content="A cloud of 11,751 graphs, each dot a graph, joined by the cusp equations">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Open+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+:root,:root[data-theme] { --on-acc:#0b191c; }
+.fac { text-decoration:underline; text-decoration-color:var(--c); text-decoration-thickness:4px; text-underline-offset:6px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><a href="../index.html">← Thirteen loops</a><button class="theme" type="button" data-theme-toggle aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></header>
+<noscript><p style="padding:90px 24px 0">This page is interactive and needs JavaScript. The paper is at <a href="https://arxiv.org/abs/2612.50423">arXiv:2612.50423</a>.</p></noscript>
+<main id="main" class="split">
+  <div class="head">
+    <h1>Anti-prisms inside anti-prisms</h1>
+    <p>One equation fixes the coefficient of the ten-point anti-prism from four other graphs. Cut those into segments, and smaller anti-prisms appear.</p>
+  </div>
+  <div class="strip-wrap"><div class="strip" id="strip" role="group" aria-label="Graphs of the equation"></div></div>
+  <div class="segs" id="segs" role="group" aria-label="Segment"></div>
+  <section class="row">
+    <figure class="stage">
+      <svg id="svg" viewBox="-250 -250 500 500" role="img" aria-label="The selected graph"></svg>
+    </figure>
+    <div class="rail">
+      <ol class="steps" id="steps"></ol>
+      <p class="explain" id="explain" aria-live="polite"></p>
+      <div class="controls">
+        <button type="button" id="back">Back</button>
+        <button type="button" id="play" class="primary">Play</button>
+        <button type="button" id="next">Next</button>
+      </div>
+      <p class="hint dim">Orange dots mark the ends of the coloured arcs, filled on one ring and open on the other. Dashed edges are numerators.</p>
+    </div>
+  </section>
+  <p class="total" id="total"></p>
+  <p class="after">The published value, 2, is a Catalan number up to sign.</p>
+  <nav class="more" aria-label="More pages"><a href="../cusp-rule/index.html">The cusp rule</a><a href="../five-to-six-loops/index.html">From five to six loops</a><a href="https://arxiv.org/abs/2612.50423">The paper</a></nav>
+</main>
+<script src="../data/figure2.js"></script>
+<script>
+"use strict";
+const FIG = window.FIGURE2;
+const R = 200;                                 // one TikZ unit of the paper's figure
+const RIN = { 3: 0.346, 4: 0.489, 5: 0.56 };   // inner radius of a redrawn 2p-point anti-prism (figure 3)
+const AVAL = { 3: 1, 4: -1, 5: 2 };            // A_3, A_4 and the published A_5
+const SUB = "₀₁₂₃₄₅₆₇₈₉";
+const keyOf = (u, v) => (u < v ? u + "-" + v : v + "-" + u);
+const polar = (r, deg) => ({ x: r * Math.cos(deg * Math.PI / 180), y: -r * Math.sin(deg * Math.PI / 180) });
+
+// ---------- from the figure's data to belts, arcs and segments ----------
+function prepare(G, gi) {
+  const n = G.vertices.length;
+  const P0 = G.vertices.map(v => ({ x: v.x * R, y: -v.y * R }));
+  const adj = Array.from({ length: n }, () => []);
+  for (const s of G.strokes) { adj[s.u].push(s.v); adj[s.v].push(s.u); }
+  adj[G.a].push(G.b); adj[G.b].push(G.a);                       // the belt: the coloured strokes and the edge ab
+  const order = [G.a, G.b];
+  while (order.length < n) {
+    const c = order[order.length - 1];
+    const nx = adj[c].find(w => !order.includes(w));
+    if (nx === undefined) throw new Error("graph " + (gi + 1) + ": the belt does not close");
+    order.push(nx);
+  }
+  const bi = new Array(n); order.forEach((v, k) => { bi[v] = k; });
+  const outer = v => bi[v] % 2 === 0;                            // a's pentagon
+  const isEnd = v => G.vertices[v].kind !== "v";
+  const path = order.slice(1).concat([order[0]]);               // from b to a, the long way round
+  const ends = path.filter(isEnd);
+  const names = new Array(n); let ni = 0, nj = 0;
+  for (const v of path) {
+    names[v] = v === G.a ? "a" : v === G.b ? "b" : G.vertices[v].kind === "A" ? "i" + SUB[++ni]
+      : G.vertices[v].kind === "B" ? "j" + SUB[++nj] : String(bi[v]);
+  }
+  let breakAt = -1;
+  ends.forEach((v, k) => { if (k > 0 && breakAt < 0 && outer(v) === outer(ends[k - 1])) breakAt = k; });
+  const alternating = breakAt < 0;
+  const arcs = []; let cur = [path[0]];
+  for (let k = 1; k < path.length; k++) { cur.push(path[k]); if (isEnd(path[k])) { arcs.push(cur); cur = [path[k]]; } }
+  const strokeCol = new Map(G.strokes.map(s => [keyOf(s.u, s.v), s.color]));
+  const apKey = new Set();                                        // edges of the anti-prism itself
+  for (let k = 0; k < n; k++) for (const d of [1, 2]) apKey.add(keyOf(order[k], order[(k + d) % n]));
+  const den = G.den.map(e => {
+    const out = { u: e.u, v: e.v, arc: e.arc || null, diag: !apKey.has(keyOf(e.u, e.v)) };
+    if (e.arc) {
+      const pts = [P0[e.u]];
+      for (let i = 0; i <= 30; i++) pts.push(polar(e.arc.radius * R, e.arc.start + (e.arc.end - e.arc.start) * i / 30));
+      pts.push(P0[e.v]);
+      const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+      out.samples = pts; out.lam = cum.map(c => c / cum[cum.length - 1]);
+    }
+    return out;
+  });
+  const segs = arcs.map((arc, si) => {
+    const first = arc[0], last = arc[arc.length - 1];
+    const bStart = order[(bi[first] - 1 + n) % n], bEnd = order[(bi[last] + 1) % n];
+    const members = new Set([...arc, bStart, bEnd, G.a, G.b]);
+    const belt = [...new Set([bStart, ...arc, bEnd])];
+    const miss = [G.a, G.b].filter(v => !belt.includes(v));
+    if (miss.length === 2) belt.push(...(outer(belt[belt.length - 1]) ? [G.b, G.a] : [G.a, G.b]));
+    else if (miss.length === 1) belt.push(miss[0]);
+    const tgt = v => (members.has(v) ? v : outer(v) ? G.a : G.b);
+    const es = den.map(e => { const a = tgt(e.u), b = tgt(e.v); return { a, b, loop: a === b, key: keyOf(a, b), rep: false, fan: 0 }; });
+    const groups = new Map();
+    es.forEach((st, i) => { if (!st.loop) { if (!groups.has(st.key)) groups.set(st.key, []); groups.get(st.key).push(i); } });
+    const prio = i => { const e = den[i]; return members.has(e.u) && members.has(e.v) ? (e.arc ? 1 : 0) : 2; };
+    for (const list of groups.values()) {
+      list.sort((i, j) => prio(i) - prio(j) || i - j);
+      list.forEach((i, j) => { es[i].rep = j === 0; es[i].fan = j === 0 ? 0 : (j % 2 ? 1 : -1) * Math.ceil(j / 2); });
+    }
+    const reps = es.map((_, i) => i).filter(i => es[i].rep);
+    const have = new Set(reps.map(i => es[i].key));
+    const deg = new Map(); reps.forEach(i => { for (const x of [es[i].a, es[i].b]) deg.set(x, (deg.get(x) || 0) + 1); });
+    const n2 = belt.length, want = new Set();
+    for (let k = 0; k < n2; k++) for (const d of [1, 2]) want.add(keyOf(belt[k], belt[(k + d) % n2]));
+    const ok = n2 % 2 === 0 && n2 === members.size && want.size === have.size && [...want].every(x => have.has(x))
+      && [...deg.values()].every(d => d === 4);
+    const p = ok ? n2 / 2 : null;
+    const arcPairs = new Set(); for (let k = 0; k + 1 < arc.length; k++) arcPairs.add(keyOf(arc[k], arc[k + 1]));
+    const pairs = belt.map((u, k) => {
+      const w = belt[(k + 1) % n2], key = keyOf(u, w), orig = Math.abs(bi[u] - bi[w]) === 1 || Math.abs(bi[u] - bi[w]) === n - 1;
+      return { u, w, cls: arcPairs.has(key) ? "arc" : orig ? "ext" : "close", show: orig || have.has(key) };
+    }).filter(x => x.show);
+    const stepA = 2 * Math.PI / n2;
+    const at = (th, k) => { const r = R * (ok ? (k % 2 === 0 ? 1 : (RIN[p] || 0.55)) : 0.82); const g = th - k * stepA; return { x: r * Math.cos(g), y: -r * Math.sin(g) }; };
+    let best = 0, bestE = Infinity;
+    for (let i = 0; i < 720; i++) {
+      const th = i * Math.PI / 360; let E = 0;
+      belt.forEach((v, k) => { const q = at(th, k); E += (q.x - P0[v].x) ** 2 + (q.y - P0[v].y) ** 2; });
+      if (E < bestE) { bestE = E; best = th; }
+    }
+    const T = {}; belt.forEach((v, k) => { T[v] = at(best, k); });
+    const color = FIG.colors[strokeCol.get(keyOf(arc[0], arc[1]))] || "#999";
+    return { arc, bStart, bEnd, members, belt, tgt, es, reps, ok, p, pairs, T, color, n2,
+      nloops: es.filter(x => x.loop).length, ndup: es.filter(x => !x.loop && !x.rep).length, degs: [...deg.values()] };
+  });
+  return { gi, G, n, P0, order, bi, outer, names, ends, alternating, breakAt, arcs, den, num: G.num, segs,
+    weight: G.weight, label: G.label, strokes: G.strokes };
+}
+
+let DATA;
+try { DATA = FIG.graphs.map(prepare); }
+catch (err) { document.getElementById("explain").innerHTML = '<span class="err">Could not read the figure data: ' + err.message + "</span>"; throw err; }
+
+// ---------- text helpers ----------
+const H = (g, v) => { const s = g.names[v]; return /^[abij]/.test(s) ? `<span class="m">${s[0]}</span>${s.slice(1)}` : s; };
+const list = xs => (xs.length === 0 ? "" : xs.length === 1 ? xs[0] : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]);
+const apName = p => (p === 3 ? "the octahedron" : p === 4 ? "the eight-point anti-prism" : p === 5 ? "the ten-point anti-prism" : `the ${2 * p}-point anti-prism`);
+const gonName = p => ({ 3: "triangles", 4: "squares", 5: "pentagons" })[p] || `${p}-gons`;
+const Ah = p => `<span class="m">A</span>${SUB[p]}`;
+const fmt = x => (x < 0 ? "−" + -x : String(x));
+
+// ---------- drawing ----------
+const NS = "http://www.w3.org/2000/svg";
+const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const svg = document.getElementById("svg");
+let EL = null;
+
+function straightPath(p, q, off) {
+  if (!off) return `M${p.x.toFixed(1)} ${p.y.toFixed(1)}L${q.x.toFixed(1)} ${q.y.toFixed(1)}`;
+  const dx = q.x - p.x, dy = q.y - p.y, L = Math.hypot(dx, dy) || 1;
+  const cx = (p.x + q.x) / 2 - dy / L * off * 2, cy = (p.y + q.y) / 2 + dx / L * off * 2;
+  return `M${p.x.toFixed(1)} ${p.y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${q.x.toFixed(1)} ${q.y.toFixed(1)}`;
+}
+function curvedPath(g, e, p, q, curv, off) {
+  const u0 = g.P0[e.u], v0 = g.P0[e.v], dx = q.x - p.x, dy = q.y - p.y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+  let d = "";
+  e.samples.forEach((b, i) => {
+    const l = e.lam[i];
+    const cx = b.x + (1 - l) * (p.x - u0.x) + l * (q.x - v0.x), cy = b.y + (1 - l) * (p.y - u0.y) + l * (q.y - v0.y);
+    const sx = p.x + l * dx, sy = p.y + l * dy, bump = 4 * l * (1 - l) * off;
+    d += (i ? "L" : "M") + (sx + curv * (cx - sx) + nx * bump).toFixed(1) + " " + (sy + curv * (cy - sy) + ny * bump).toFixed(1);
+  });
+  return d;
+}
+
+function build(g) {
+  svg.textContent = "";
+  const gU = mk("g", {}, svg), gE = mk("g", {}, svg), gN = mk("g", {}, svg), gV = mk("g", {}, svg), gL = mk("g", {}, svg);
+  const under = [];
+  g.segs.forEach((s, si) => s.pairs.forEach(pr => under.push({ si, ...pr,
+    el: mk("path", { fill: "none", stroke: s.color, "stroke-width": 7, "stroke-linecap": "round", opacity: 0 }, gU) })));
+  EL = {
+    under,
+    edges: g.den.map(() => mk("path", { fill: "none", stroke: "var(--ink)", "stroke-width": 1.3, "stroke-linejoin": "round" }, gE)),
+    nums: g.num.map(() => mk("path", { fill: "none", stroke: "var(--num)", "stroke-width": 1.6, "stroke-dasharray": "5 4" }, gN)),
+    verts: g.P0.map((_, v) => g.G.vertices[v].kind === "A" ? mk("circle", { r: 5.6, fill: "var(--cut)" }, gV)
+      : g.G.vertices[v].kind === "B" ? mk("circle", { r: 5, fill: "var(--bg)", stroke: "var(--cut)", "stroke-width": 1.8 }, gV)
+      : mk("circle", { r: 4.2, fill: "var(--ink)" }, gV)),
+    labs: g.P0.map((_, v) => mk("text", { "text-anchor": "middle", "dominant-baseline": "central", class: /^[abij]/.test(g.names[v]) ? "lab-cut" : "lab-num" }, gL)),
+  };
+}
+
+function thumb(g) {
+  const s = mk("svg", { viewBox: "-285 -285 570 570", "aria-hidden": "true" });
+  g.strokes.forEach(st => mk("path", { d: straightPath(g.P0[st.u], g.P0[st.v], 0), stroke: FIG.colors[st.color], "stroke-width": 26, "stroke-linecap": "round", fill: "none" }, s));
+  g.den.forEach(e => mk("path", { d: e.arc ? curvedPath(g, e, g.P0[e.u], g.P0[e.v], 1, 0) : straightPath(g.P0[e.u], g.P0[e.v], 0), stroke: "var(--ink)", "stroke-width": 5, fill: "none" }, s));
+  g.num.forEach(e => mk("path", { d: straightPath(g.P0[e.u], g.P0[e.v], 0), stroke: "var(--num)", "stroke-width": 5, "stroke-dasharray": "16 12", fill: "none" }, s));
+  g.P0.forEach((q, v) => { const k = g.G.vertices[v].kind;
+    mk("circle", k === "A" ? { cx: q.x, cy: q.y, r: 17, fill: "var(--cut)" } : k === "B" ? { cx: q.x, cy: q.y, r: 15, fill: "var(--bg)", stroke: "var(--cut)", "stroke-width": 6 } : { cx: q.x, cy: q.y, r: 12, fill: "var(--ink)" }, s); });
+  return s;
+}
+
+// ---------- state, frames ----------
+const DUR = [0, 900, 700, 1800, 1800, 1800], HOLD = 1900;
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const state = { g: 1, seg: 0, step: 0, t: 1, playing: false };
+const lerp = (a, b, t) => a + (b - a) * t;
+const lerpP = (p, q, t) => ({ x: lerp(p.x, q.x, t), y: lerp(p.y, q.y, t) });
+const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const smooth = (a, b, t) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
+
+function draw() {
+  const g = DATA[state.g], s = g.segs[state.seg], step = state.step, t = state.t, e = ease(t);
+  const inS = v => s.members.has(v);
+  const pos = v => {
+    if (step <= 2) return g.P0[v];
+    if (step === 3) return inS(v) ? g.P0[v] : lerpP(g.P0[v], g.P0[s.tgt(v)], e);
+    if (step === 4) return g.P0[s.tgt(v)];
+    const w = s.tgt(v);                                  // a contracted vertex rides along with a or b
+    return lerpP(g.P0[w], s.T[w], e);
+  };
+  EL.under.forEach(U => {
+    let op = 0;
+    if (step === 0) op = U.cls === "arc" ? 1 : 0;
+    else if (U.si !== state.seg) op = U.cls === "arc" && step === 1 ? 1 - e : 0;
+    else if (U.cls === "arc") op = 1;
+    else if (U.cls === "ext") op = step === 1 ? e : 1;
+    else op = step < 4 ? 0 : step === 4 ? e : 1;
+    U.el.setAttribute("opacity", (0.85 * op).toFixed(3));
+    if (op > 0) U.el.setAttribute("d", straightPath(pos(U.u), pos(U.w), 0));
+  });
+  g.den.forEach((E, i) => {
+    const st = s.es[i], out = !inS(E.u) || !inS(E.v), dim = out ? 0.5 : 1;
+    let op = 1, curv = E.arc ? 1 : 0, off = 0;
+    if (step === 1) op = out ? lerp(1, 0.5, e) : 1;
+    else if (step === 2) op = dim;
+    else if (step === 3) op = st.loop ? dim * (1 - smooth(0.35, 1, t)) : dim;
+    else if (step === 4) {
+      op = st.loop ? 0 : st.rep ? lerp(dim, 1, e) : dim * (1 - smooth(0.55, 1, t));
+      if (!st.loop && st.fan) off = st.fan * 18 * Math.sin(Math.PI * Math.min(1, t / 0.9));
+    } else if (step === 5) { op = st.rep ? 1 : 0; if (E.arc) curv = 1 - e; }
+    const el = EL.edges[i];
+    el.setAttribute("opacity", op.toFixed(3));
+    if (op > 0.001) el.setAttribute("d", E.arc ? curvedPath(g, E, pos(E.u), pos(E.v), curv, off) : straightPath(pos(E.u), pos(E.v), off));
+  });
+  g.num.forEach((N, i) => {
+    const op = step <= 1 ? 1 : step === 2 ? 1 - e : 0;
+    EL.nums[i].setAttribute("opacity", op.toFixed(3));
+    if (op > 0.001) EL.nums[i].setAttribute("d", straightPath(pos(N.u), pos(N.v), 0));
+  });
+  g.P0.forEach((_, v) => {
+    const q = pos(v);
+    let op = 1;
+    if (!inS(v)) op = step === 1 ? lerp(1, 0.6, e) : step === 2 ? 0.6 : step === 3 ? 0.6 * (1 - smooth(0.7, 1, t)) : step >= 4 ? 0 : 1;
+    const c = EL.verts[v];
+    c.setAttribute("cx", q.x.toFixed(1)); c.setAttribute("cy", q.y.toFixed(1)); c.setAttribute("opacity", op.toFixed(3));
+    const L = Math.hypot(q.x, q.y) || 1, off = L > 0.75 * R ? 21 : -19, lab = EL.labs[v];
+    lab.setAttribute("x", (q.x + q.x / L * off).toFixed(1)); lab.setAttribute("y", (q.y + q.y / L * off).toFixed(1));
+    const tag = !inS(v) && step >= 1 && step <= 3 ? " → " + g.names[s.tgt(v)] : "";
+    const txt = g.names[v] + tag;
+    if (lab.textContent !== txt) lab.textContent = txt;
+    lab.setAttribute("opacity", (step === 3 && !inS(v) ? 0.6 * (1 - smooth(0, 0.4, t)) : op).toFixed(3));
+  });
+}
+
+// ---------- text ----------
+const TITLES = ["The graph", "One segment", "Drop the dashed edges", 'Pull the rest onto <span class="m">a</span> and <span class="m">b</span>', "Clean up", "Redraw"];
+function explain() {
+  const g = DATA[state.g], s = g.segs[state.seg], N = s.members.size, nsg = g.segs.length, out = g.n - N;
+  switch (state.step) {
+    case 0: return nsg === 1 ? "The ten-point anti-prism itself. It has one segment: the whole graph." : `An anti-prism with extra diagonals. The marked points divide the zigzag into ${nsg} coloured arcs, one for each segment.`;
+    case 1: return `Segment ${state.seg + 1}, with <span class="m">a</span>, <span class="m">b</span> and the neighbours at its two ends: ${N} points.`;
+    case 2: return g.num.length ? "The dashed edges go." : "This graph has no dashed edges.";
+    case 3: return out ? `The other ${out === 1 ? "point moves" : out + " points move"} onto <span class="m">a</span> or <span class="m">b</span>, whichever is on the same ring.` : "No point is outside the segment, so nothing moves.";
+    case 4: return s.nloops + s.ndup ? "Loops go, and repeated edges are kept once." : "No loops and no repeated edges here.";
+    case 5: return !g.alternating ? (s.ok ? "An anti-prism again. " : "This one is not an anti-prism. ") + "In the original graph the ends of the arcs do not alternate between the two rings. We conjecture that such a graph has coefficient 0."
+      : `${nsg === 1 ? "The graph itself" : "A smaller anti-prism"}: ${Ah(s.p)} = ${fmt(AVAL[s.p])}. ` + (nsg === 1 ? "The equation fixes this number from the other graphs." : "We conjecture that the graph’s coefficient is the product over its segments.");
+  }
+}
+
+// ---------- the equation strip and the equation ----------
+const strip = document.getElementById("strip");
+const gBtns = DATA.map((g, gi) => {
+  if (gi > 0) { const op = document.createElement("span"); op.className = "op"; op.textContent = g.weight > 1 ? "+ " + g.weight : "+"; strip.appendChild(op); }
+  const b = document.createElement("button"); b.type = "button"; b.className = "gbtn";
+  b.appendChild(thumb(g));
+  const lab = document.createElement("span"); lab.className = "glab";
+  lab.innerHTML = g.label.factors.length ? g.label.factors.map(f => `<span class="fac" style="--c:${FIG.colors[f.color]}">${Ah(f.p)}</span>`).join("") : "0";
+  b.appendChild(lab);
+  b.setAttribute("aria-label", `Graph ${gi + 1}${g.weight > 1 ? `, counted ${g.weight} times` : ""}: ${g.label.factors.length ? g.label.factors.map(f => "A" + f.p).join(" times ") : "0"}`);
+  b.addEventListener("click", () => { state.playing = false; selectGraph(gi); });
+  strip.appendChild(b); return b;
+});
+{ const op = document.createElement("span"); op.className = "op"; op.textContent = "= 0"; strip.appendChild(op); }
+
+{
+  const v = DATA.slice(1).map(g => g.weight * (g.label.value === null ? 0 : g.label.value));
+  document.getElementById("total").innerHTML = `${Ah(5)} ${v.map(x => (x < 0 ? "− " + -x : "+ " + x)).join(" ")} = 0, so ${Ah(5)} = ${-v.reduce((x, y) => x + y, 0)}`;
+}
+
+// ---------- controls ----------
+const stepsEl = document.getElementById("steps");
+const stepBtns = TITLES.map((title, j) => {
+  const li = document.createElement("li"), b = document.createElement("button"); b.type = "button";
+  b.innerHTML = `<span class="n">${j + 1}</span><span>${title}</span>`;
+  b.addEventListener("click", () => { state.playing = false; go(state.seg, j, j > 0); });
+  li.appendChild(b); stepsEl.appendChild(li); return b;
+});
+const segsEl = document.getElementById("segs");
+let segBtns = [];
+function buildSegs() {
+  const g = DATA[state.g];
+  segsEl.textContent = "";
+  segBtns = g.segs.map((s, k) => {
+    const b = document.createElement("button"); b.type = "button"; b.style.setProperty("--c", s.color);
+    b.innerHTML = `<span class="sw"></span>Segment ${k + 1}`;
+    b.addEventListener("click", () => { state.playing = false; go(k, 0, false); });
+    segsEl.appendChild(b); return b;
+  });
+}
+const playBtn = document.getElementById("play");
+function updateUI() {
+  const g = DATA[state.g], s = g.segs[state.seg];
+  document.documentElement.style.setProperty("--acc", s.color);
+  gBtns.forEach((b, k) => b.setAttribute("aria-pressed", String(k === state.g)));
+  segBtns.forEach((b, k) => b.setAttribute("aria-pressed", String(k === state.seg)));
+  stepBtns.forEach((b, j) => { b.className = j === state.step ? "current" : j < state.step ? "done" : ""; b.setAttribute("aria-current", j === state.step ? "step" : "false"); });
+  const ex = explain();
+  document.getElementById("explain").innerHTML = ex;
+  svg.setAttribute("aria-label", "Drawing, step " + (state.step + 1) + ": " + stepBtns[state.step].textContent.replace(/^\d+/, ""));
+  playBtn.textContent = state.playing ? "Pause" : "Play";
+}
+
+let raf = 0, last = 0, hold = 0;
+function go(seg, step, animate) {
+  state.frozen = false; state.seg = seg; state.step = step; state.t = animate && !reduce && DUR[step] > 0 ? 0 : 1; hold = 0;
+  updateUI(); kick();
+}
+function selectGraph(gi) {
+  state.g = gi; build(DATA[gi]); buildSegs(); go(0, 0, false);
+  try { history.replaceState(null, "", "#g" + (gi + 1)); } catch (e) { /* not allowed here */ }
+}
+function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+function advance(acrossGraphs) {
+  const g = DATA[state.g];
+  if (state.step < 5) { go(state.seg, state.step + 1, true); return true; }
+  if (state.seg < g.segs.length - 1) { go(state.seg + 1, 0, false); return true; }
+  if (acrossGraphs && state.g < DATA.length - 1) { selectGraph(state.g + 1); return true; }
+  return false;
+}
+function tick(now) {
+  raf = 0; const dt = Math.min(80, now - last); last = now;
+  if (state.frozen) { draw(); return; }
+  if (state.t < 1) state.t = Math.min(1, state.t + dt / DUR[state.step]);
+  else if (state.playing) { hold += dt; if (hold >= HOLD && !advance(false)) { state.playing = false; updateUI(); } }
+  draw();
+  if ((state.t < 1 || state.playing) && !raf) { last = now; raf = requestAnimationFrame(tick); }
+}
+playBtn.addEventListener("click", () => {
+  if (state.playing) { state.playing = false; state.frozen = state.t < 1; updateUI(); return; }
+  if (state.frozen) { state.frozen = false; state.playing = true; updateUI(); kick(); return; }
+  const g = DATA[state.g];
+  if (state.seg === g.segs.length - 1 && state.step === 5 && state.t >= 1) go(0, 0, false);
+  state.playing = true; hold = HOLD * 0.6; updateUI(); kick();
+});
+function next() { state.playing = false; if (!advance(true)) updateUI(); }
+function back() {
+  state.playing = false;
+  if (state.step > 0) go(state.seg, state.step - 1, false);
+  else if (state.seg > 0) go(state.seg - 1, 5, false);
+  else if (state.g > 0) { selectGraph(state.g - 1); go(DATA[state.g].segs.length - 1, 5, false); }
+  else updateUI();
+}
+document.getElementById("next").addEventListener("click", next);
+document.getElementById("back").addEventListener("click", back);
+document.addEventListener("keydown", ev => {
+  if (ev.altKey || ev.ctrlKey || ev.metaKey || (ev.target.closest && ev.target.closest("input, select, textarea"))) return;
+  if (ev.key === "ArrowRight") { ev.preventDefault(); next(); }
+  else if (ev.key === "ArrowLeft") { ev.preventDefault(); back(); }
+});
+const m = /^#g([1-9])$/.exec(location.hash);
+selectGraph(m && +m[1] <= DATA.length ? +m[1] - 1 : 1);
+</script>
+</body>
+</html>
